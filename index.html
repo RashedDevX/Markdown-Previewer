@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DualPane | Markdown Editor</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+</head>
+<body>
+
+    <header class="glass-header">
+        <div class="logo">
+            <span class="accent">Dual</span>Pane
+        </div>
+        <div class="stats" id="stats-display">Words: 0 | Chars: 0</div>
+        <div class="actions">
+            <button onclick="downloadFile('md')" class="btn secondary">Download .MD</button>
+            <button onclick="downloadFile('html')" class="btn primary">Download .HTML</button>
+        </div>
+    </header>
+
+    <main class="editor-container">
+        <section class="pane editor-pane">
+            <div class="pane-header">EDITOR</div>
+            <textarea id="markdown-input" placeholder="Type your markdown here..." spellcheck="false"># Hello from RashedDevX!
+            
+Start writing your awesome documentation here.
+
+```javascript
+function greet() {
+  console.log("Hello from RashedDevX!");
+}
+```</textarea>
+        </section>
+
+        <section class="pane preview-pane">
+            <div class="pane-header">PREVIEW</div>
+            <div id="preview-output" class="markdown-body"></div>
+        </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
